@@ -41,7 +41,8 @@
 ├── MegaWord_Slash_DAL/              # 数据访问层（含 DBHelper.cs）
 ├── MegaWord_Slash_Model/            # 实体模型层
 ├── MegaWord_Slash_Services/         # 客户端服务层（智能学习、发音、配置等）
-├── 数据库.zip                       # SQL Server 数据库备份与还原说明
+├── database/                        # 数据库备份与还原说明
+│   └── 数据库.zip                   # SQL Server 数据库备份与还原说明
 ├── README.md
 └── .gitignore
 ```
@@ -60,7 +61,7 @@
 | `UserLearning` | 用户学习记录（掌握程度、答题情况） |
 | `UserSubscriptions` | 用户词书订阅关系 |
 
-`数据库.zip` 内包含：
+`database/数据库.zip` 内包含：
 
 - `MegaWord_Slash.bak`：SQL Server 数据库备份文件
 - `数据库.txt`：还原步骤说明
@@ -76,7 +77,7 @@
 
 ### 1. 还原数据库
 
-解压 `数据库.zip`，在 SQL Server Management Studio 中右键「数据库」→「还原数据库」→ 选择「设备」→ 添加 `MegaWord_Slash.bak` → 确定，还原出 `MegaWord_Slash` 数据库。
+解压 `database/数据库.zip`，在 SQL Server Management Studio 中右键「数据库」→「还原数据库」→ 选择「设备」→ 添加 `MegaWord_Slash.bak` → 确定，还原出 `MegaWord_Slash` 数据库。
 
 数据库连接字符串写在 `MegaWord_Slash_DAL/DBHelper.cs` 中，默认使用本机 Windows 身份验证：
 
