@@ -1,0 +1,58 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.11222.15
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MegaWord Slash", "MegaWord Slash.csproj", "{8557DD5D-36E2-4711-8CDB-6D4D2334335C}"
+	ProjectSection(ProjectDependencies) = postProject
+		{52E5D5F4-1CF1-4ED2-B522-E6148A7B1B36} = {52E5D5F4-1CF1-4ED2-B522-E6148A7B1B36}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MegaWord_Slash_DAL", "..\MegaWord_Slash_DAL\MegaWord_Slash_DAL.csproj", "{DA79A509-5DD6-42A1-BE63-4D3532EC7C68}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MegaWord_Slash_BLL", "..\MegaWord_Slash_BLL\MegaWord_Slash_BLL.csproj", "{B56E533D-3196-4C5C-B116-F3269B00C369}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MegaWord_Slash_Model", "..\MegaWord_Slash_Model\MegaWord_Slash_Model.csproj", "{26617BDC-E781-4353-B214-93B9E81F1277}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MegaWord_Slash_Services", "..\MegaWord_Slash_Services\MegaWord_Slash_Services.csproj", "{F3D1FF3C-C290-47D4-BAF1-405680DE999A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MegaWord_Slash.Server", "..\MegaWord_Slash.Server\MegaWord_Slash.Server.csproj", "{52E5D5F4-1CF1-4ED2-B522-E6148A7B1B36}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8557DD5D-36E2-4711-8CDB-6D4D2334335C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8557DD5D-36E2-4711-8CDB-6D4D2334335C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8557DD5D-36E2-4711-8CDB-6D4D2334335C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8557DD5D-36E2-4711-8CDB-6D4D2334335C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DA79A509-5DD6-42A1-BE63-4D3532EC7C68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA79A509-5DD6-42A1-BE63-4D3532EC7C68}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA79A509-5DD6-42A1-BE63-4D3532EC7C68}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA79A509-5DD6-42A1-BE63-4D3532EC7C68}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B56E533D-3196-4C5C-B116-F3269B00C369}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B56E533D-3196-4C5C-B116-F3269B00C369}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B56E533D-3196-4C5C-B116-F3269B00C369}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B56E533D-3196-4C5C-B116-F3269B00C369}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26617BDC-E781-4353-B214-93B9E81F1277}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26617BDC-E781-4353-B214-93B9E81F1277}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26617BDC-E781-4353-B214-93B9E81F1277}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26617BDC-E781-4353-B214-93B9E81F1277}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F3D1FF3C-C290-47D4-BAF1-405680DE999A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F3D1FF3C-C290-47D4-BAF1-405680DE999A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F3D1FF3C-C290-47D4-BAF1-405680DE999A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F3D1FF3C-C290-47D4-BAF1-405680DE999A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52E5D5F4-1CF1-4ED2-B522-E6148A7B1B36}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52E5D5F4-1CF1-4ED2-B522-E6148A7B1B36}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52E5D5F4-1CF1-4ED2-B522-E6148A7B1B36}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52E5D5F4-1CF1-4ED2-B522-E6148A7B1B36}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D409AA91-208F-42E0-A79D-F9083B3FF5DF}
+	EndGlobalSection
+EndGlobal

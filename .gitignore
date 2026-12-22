@@ -1,0 +1,45 @@
+# Visual Studio 缓存与用户配置
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.slnLaunch.user
+*.cache
+*.pidb
+*.svd
+*.pdb
+*.ilk
+*.log
+*.tlog
+*.lastbuildstate
+
+# 编译输出
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+*.exe
+*.dll
+*.pdb
+*.deps.json
+*.runtimeconfig.json
+
+# NuGet 包目录（保留 packages.config，VS 会自动还原）
+packages/
+*.nupkg
+
+# 测试与升级产生的临时文件
+[Tt]est[Rr]esult*/
+UpgradeLog.htm
+Temp.txt
+_ReSharper*/
+*.DotSettings.user
+
+# 系统文件
+.DS_Store
+Thumbs.db

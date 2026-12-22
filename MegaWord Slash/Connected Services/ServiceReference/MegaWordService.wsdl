@@ -1,0 +1,1435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://localhost/megawordslash/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://localhost/megawordslash/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://localhost/megawordslash/">
+      <s:element name="HelloWorld">
+        <s:complexType />
+      </s:element>
+      <s:element name="HelloWorldResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HelloWorldResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Login">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LoginResult" type="tns:TaskOfLoginResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfLoginResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="Task" />
+      <s:element name="Register">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RegisterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RegisterResult" type="tns:TaskOfRegistrationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfRegistrationResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetUserById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserByIdResult" type="tns:TaskOfUserResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfUserResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="DeleteUser">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteUserResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteUserResult" type="tns:TaskOfOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfOperationResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="ChangePassword">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="newPassword" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangePasswordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChangePasswordResult" type="tns:TaskOfOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeUsername">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="newUsername" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeUsernameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChangeUsernameResult" type="tns:TaskOfOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserScore">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserScoreResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserScoreResult" type="tns:TaskOfScoreResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfScoreResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="UpdateUserScore">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="newScore" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateUserScoreResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateUserScoreResult" type="tns:TaskOfOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddUserScore">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="scoreToAdd" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddUserScoreResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddUserScoreResult" type="tns:TaskOfOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateUserGoals">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="dailyGoal" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="reviewGoal" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateUserGoalsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateUserGoalsResult" type="tns:TaskOfOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateDailyGoal">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="dailyGoal" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateDailyGoalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateDailyGoalResult" type="tns:TaskOfOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateReviewGoal">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="reviewGoal" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateReviewGoalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateReviewGoalResult" type="tns:TaskOfOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetScoreRanking">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="topCount" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetScoreRankingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetScoreRankingResult" type="tns:TaskOfRankingResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfRankingResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="CheckUsernameExists">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckUsernameExistsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckUsernameExistsResult" type="tns:TaskOfCheckResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfCheckResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="ResetPassword">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="newPassword" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ResetPasswordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ResetPasswordResult" type="tns:TaskOfOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserStats">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserStatsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserStatsResult" type="tns:TaskOfUserStatsResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfUserStatsResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetWordById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wordId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWordByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetWordByIdResult" type="tns:TaskOfWordDetailResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfWordDetailResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetRandomWords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="bookId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="count" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRandomWordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRandomWordsResult" type="tns:TaskOfWordListResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfWordListResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="CreateWord">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="bookId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="english" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="chinese" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateWordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateWordResult" type="tns:TaskOfWordOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfWordOperationResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="CreateWordsBatch">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="bookId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="wordPairs" type="tns:ArrayOfWordPair" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfWordPair">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="WordPair" nillable="true" type="tns:WordPair" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="WordPair">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="English" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Chinese" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreateWordsBatchResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreateWordsBatchResult" type="tns:TaskOfWordBatchResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfWordBatchResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="UpdateWord">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wordId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="english" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="chinese" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateWordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateWordResult" type="tns:TaskOfOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteWord">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wordId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteWordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteWordResult" type="tns:TaskOfOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProcessAnswerAsync">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="wordId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="isCorrect" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ProcessAnswerAsyncResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProcessAnswerAsyncResult" type="tns:TaskOfInt32" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfInt32">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetNewWords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="dailyGoal" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNewWordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetNewWordsResult" type="tns:TaskOfListOfClientWord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfListOfClientWord">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="Result" type="tns:ArrayOfClientWord" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="ArrayOfClientWord">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ClientWord" nillable="true" type="tns:ClientWord" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ClientWord">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="WordID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DictionaryID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="English" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Chinese" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Phonetic" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PartOfSpeech" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExampleSentence" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="RecordID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MasteryLevel" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastReviewed" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReviewCount" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CorrectCount" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="WrongCount" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="NextReviewDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsLearned" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetReviewWords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="reviewGoal" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetReviewWordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetReviewWordsResult" type="tns:TaskOfListOfClientWord" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWordBooks">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userId" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="isPublicOnly" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWordBooksResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetWordBooksResult" type="tns:TaskOfWordBookListResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfWordBookListResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="AddWordBook">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="bookName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="description" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="isPublic" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="createdBy" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddWordBookResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddWordBookResult" type="tns:TaskOfWordBookOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfWordBookOperationResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="UpdateWordBook">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="bookId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="bookName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="description" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="isPublic" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="currentUserId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateWordBookResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateWordBookResult" type="tns:TaskOfWordBookOperationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchWords">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="bookId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="searchText" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchWordsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchWordsResult" type="tns:TaskOfWordSearchResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="TaskOfWordSearchResult">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Task" />
+        </s:complexContent>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="HelloWorldSoapIn">
+    <wsdl:part name="parameters" element="tns:HelloWorld" />
+  </wsdl:message>
+  <wsdl:message name="HelloWorldSoapOut">
+    <wsdl:part name="parameters" element="tns:HelloWorldResponse" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapIn">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapOut">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="RegisterSoapIn">
+    <wsdl:part name="parameters" element="tns:Register" />
+  </wsdl:message>
+  <wsdl:message name="RegisterSoapOut">
+    <wsdl:part name="parameters" element="tns:RegisterResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserById" />
+  </wsdl:message>
+  <wsdl:message name="GetUserByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteUserSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteUser" />
+  </wsdl:message>
+  <wsdl:message name="DeleteUserSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChangePasswordSoapIn">
+    <wsdl:part name="parameters" element="tns:ChangePassword" />
+  </wsdl:message>
+  <wsdl:message name="ChangePasswordSoapOut">
+    <wsdl:part name="parameters" element="tns:ChangePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChangeUsernameSoapIn">
+    <wsdl:part name="parameters" element="tns:ChangeUsername" />
+  </wsdl:message>
+  <wsdl:message name="ChangeUsernameSoapOut">
+    <wsdl:part name="parameters" element="tns:ChangeUsernameResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserScoreSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserScore" />
+  </wsdl:message>
+  <wsdl:message name="GetUserScoreSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserScoreResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateUserScoreSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateUserScore" />
+  </wsdl:message>
+  <wsdl:message name="UpdateUserScoreSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateUserScoreResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddUserScoreSoapIn">
+    <wsdl:part name="parameters" element="tns:AddUserScore" />
+  </wsdl:message>
+  <wsdl:message name="AddUserScoreSoapOut">
+    <wsdl:part name="parameters" element="tns:AddUserScoreResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateUserGoalsSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateUserGoals" />
+  </wsdl:message>
+  <wsdl:message name="UpdateUserGoalsSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateUserGoalsResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDailyGoalSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateDailyGoal" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDailyGoalSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateDailyGoalResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateReviewGoalSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateReviewGoal" />
+  </wsdl:message>
+  <wsdl:message name="UpdateReviewGoalSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateReviewGoalResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetScoreRankingSoapIn">
+    <wsdl:part name="parameters" element="tns:GetScoreRanking" />
+  </wsdl:message>
+  <wsdl:message name="GetScoreRankingSoapOut">
+    <wsdl:part name="parameters" element="tns:GetScoreRankingResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckUsernameExistsSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckUsernameExists" />
+  </wsdl:message>
+  <wsdl:message name="CheckUsernameExistsSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckUsernameExistsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ResetPasswordSoapIn">
+    <wsdl:part name="parameters" element="tns:ResetPassword" />
+  </wsdl:message>
+  <wsdl:message name="ResetPasswordSoapOut">
+    <wsdl:part name="parameters" element="tns:ResetPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserStatsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserStats" />
+  </wsdl:message>
+  <wsdl:message name="GetUserStatsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserStatsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetWordByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetWordById" />
+  </wsdl:message>
+  <wsdl:message name="GetWordByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetWordByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRandomWordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRandomWords" />
+  </wsdl:message>
+  <wsdl:message name="GetRandomWordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRandomWordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateWordSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateWord" />
+  </wsdl:message>
+  <wsdl:message name="CreateWordSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateWordResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateWordsBatchSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateWordsBatch" />
+  </wsdl:message>
+  <wsdl:message name="CreateWordsBatchSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateWordsBatchResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateWordSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateWord" />
+  </wsdl:message>
+  <wsdl:message name="UpdateWordSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateWordResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteWordSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteWord" />
+  </wsdl:message>
+  <wsdl:message name="DeleteWordSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteWordResponse" />
+  </wsdl:message>
+  <wsdl:message name="ProcessAnswerAsyncSoapIn">
+    <wsdl:part name="parameters" element="tns:ProcessAnswerAsync" />
+  </wsdl:message>
+  <wsdl:message name="ProcessAnswerAsyncSoapOut">
+    <wsdl:part name="parameters" element="tns:ProcessAnswerAsyncResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetNewWordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetNewWords" />
+  </wsdl:message>
+  <wsdl:message name="GetNewWordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetNewWordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetReviewWordsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetReviewWords" />
+  </wsdl:message>
+  <wsdl:message name="GetReviewWordsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetReviewWordsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetWordBooksSoapIn">
+    <wsdl:part name="parameters" element="tns:GetWordBooks" />
+  </wsdl:message>
+  <wsdl:message name="GetWordBooksSoapOut">
+    <wsdl:part name="parameters" element="tns:GetWordBooksResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddWordBookSoapIn">
+    <wsdl:part name="parameters" element="tns:AddWordBook" />
+  </wsdl:message>
+  <wsdl:message name="AddWordBookSoapOut">
+    <wsdl:part name="parameters" element="tns:AddWordBookResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateWordBookSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateWordBook" />
+  </wsdl:message>
+  <wsdl:message name="UpdateWordBookSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateWordBookResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchWordsSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchWords" />
+  </wsdl:message>
+  <wsdl:message name="SearchWordsSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchWordsResponse" />
+  </wsdl:message>
+  <wsdl:portType name="MegaWordServiceSoap">
+    <wsdl:operation name="HelloWorld">
+      <wsdl:input message="tns:HelloWorldSoapIn" />
+      <wsdl:output message="tns:HelloWorldSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <wsdl:input message="tns:LoginSoapIn" />
+      <wsdl:output message="tns:LoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Register">
+      <wsdl:input message="tns:RegisterSoapIn" />
+      <wsdl:output message="tns:RegisterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserById">
+      <wsdl:input message="tns:GetUserByIdSoapIn" />
+      <wsdl:output message="tns:GetUserByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <wsdl:input message="tns:DeleteUserSoapIn" />
+      <wsdl:output message="tns:DeleteUserSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangePassword">
+      <wsdl:input message="tns:ChangePasswordSoapIn" />
+      <wsdl:output message="tns:ChangePasswordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeUsername">
+      <wsdl:input message="tns:ChangeUsernameSoapIn" />
+      <wsdl:output message="tns:ChangeUsernameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserScore">
+      <wsdl:input message="tns:GetUserScoreSoapIn" />
+      <wsdl:output message="tns:GetUserScoreSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserScore">
+      <wsdl:input message="tns:UpdateUserScoreSoapIn" />
+      <wsdl:output message="tns:UpdateUserScoreSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddUserScore">
+      <wsdl:input message="tns:AddUserScoreSoapIn" />
+      <wsdl:output message="tns:AddUserScoreSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserGoals">
+      <wsdl:input message="tns:UpdateUserGoalsSoapIn" />
+      <wsdl:output message="tns:UpdateUserGoalsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDailyGoal">
+      <wsdl:input message="tns:UpdateDailyGoalSoapIn" />
+      <wsdl:output message="tns:UpdateDailyGoalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReviewGoal">
+      <wsdl:input message="tns:UpdateReviewGoalSoapIn" />
+      <wsdl:output message="tns:UpdateReviewGoalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetScoreRanking">
+      <wsdl:input message="tns:GetScoreRankingSoapIn" />
+      <wsdl:output message="tns:GetScoreRankingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckUsernameExists">
+      <wsdl:input message="tns:CheckUsernameExistsSoapIn" />
+      <wsdl:output message="tns:CheckUsernameExistsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ResetPassword">
+      <wsdl:input message="tns:ResetPasswordSoapIn" />
+      <wsdl:output message="tns:ResetPasswordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserStats">
+      <wsdl:input message="tns:GetUserStatsSoapIn" />
+      <wsdl:output message="tns:GetUserStatsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWordById">
+      <wsdl:input message="tns:GetWordByIdSoapIn" />
+      <wsdl:output message="tns:GetWordByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRandomWords">
+      <wsdl:input message="tns:GetRandomWordsSoapIn" />
+      <wsdl:output message="tns:GetRandomWordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateWord">
+      <wsdl:input message="tns:CreateWordSoapIn" />
+      <wsdl:output message="tns:CreateWordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateWordsBatch">
+      <wsdl:input message="tns:CreateWordsBatchSoapIn" />
+      <wsdl:output message="tns:CreateWordsBatchSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateWord">
+      <wsdl:input message="tns:UpdateWordSoapIn" />
+      <wsdl:output message="tns:UpdateWordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteWord">
+      <wsdl:input message="tns:DeleteWordSoapIn" />
+      <wsdl:output message="tns:DeleteWordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcessAnswerAsync">
+      <wsdl:input message="tns:ProcessAnswerAsyncSoapIn" />
+      <wsdl:output message="tns:ProcessAnswerAsyncSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNewWords">
+      <wsdl:input message="tns:GetNewWordsSoapIn" />
+      <wsdl:output message="tns:GetNewWordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetReviewWords">
+      <wsdl:input message="tns:GetReviewWordsSoapIn" />
+      <wsdl:output message="tns:GetReviewWordsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWordBooks">
+      <wsdl:input message="tns:GetWordBooksSoapIn" />
+      <wsdl:output message="tns:GetWordBooksSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddWordBook">
+      <wsdl:input message="tns:AddWordBookSoapIn" />
+      <wsdl:output message="tns:AddWordBookSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateWordBook">
+      <wsdl:input message="tns:UpdateWordBookSoapIn" />
+      <wsdl:output message="tns:UpdateWordBookSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchWords">
+      <wsdl:input message="tns:SearchWordsSoapIn" />
+      <wsdl:output message="tns:SearchWordsSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="MegaWordServiceSoap" type="tns:MegaWordServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap:operation soapAction="http://localhost/megawordslash/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://localhost/megawordslash/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Register">
+      <soap:operation soapAction="http://localhost/megawordslash/Register" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserById">
+      <soap:operation soapAction="http://localhost/megawordslash/GetUserById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <soap:operation soapAction="http://localhost/megawordslash/DeleteUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangePassword">
+      <soap:operation soapAction="http://localhost/megawordslash/ChangePassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeUsername">
+      <soap:operation soapAction="http://localhost/megawordslash/ChangeUsername" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserScore">
+      <soap:operation soapAction="http://localhost/megawordslash/GetUserScore" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserScore">
+      <soap:operation soapAction="http://localhost/megawordslash/UpdateUserScore" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddUserScore">
+      <soap:operation soapAction="http://localhost/megawordslash/AddUserScore" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserGoals">
+      <soap:operation soapAction="http://localhost/megawordslash/UpdateUserGoals" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDailyGoal">
+      <soap:operation soapAction="http://localhost/megawordslash/UpdateDailyGoal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReviewGoal">
+      <soap:operation soapAction="http://localhost/megawordslash/UpdateReviewGoal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetScoreRanking">
+      <soap:operation soapAction="http://localhost/megawordslash/GetScoreRanking" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckUsernameExists">
+      <soap:operation soapAction="http://localhost/megawordslash/CheckUsernameExists" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetPassword">
+      <soap:operation soapAction="http://localhost/megawordslash/ResetPassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserStats">
+      <soap:operation soapAction="http://localhost/megawordslash/GetUserStats" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWordById">
+      <soap:operation soapAction="http://localhost/megawordslash/GetWordById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRandomWords">
+      <soap:operation soapAction="http://localhost/megawordslash/GetRandomWords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateWord">
+      <soap:operation soapAction="http://localhost/megawordslash/CreateWord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateWordsBatch">
+      <soap:operation soapAction="http://localhost/megawordslash/CreateWordsBatch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateWord">
+      <soap:operation soapAction="http://localhost/megawordslash/UpdateWord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteWord">
+      <soap:operation soapAction="http://localhost/megawordslash/DeleteWord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessAnswerAsync">
+      <soap:operation soapAction="http://localhost/megawordslash/ProcessAnswerAsync" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNewWords">
+      <soap:operation soapAction="http://localhost/megawordslash/GetNewWords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReviewWords">
+      <soap:operation soapAction="http://localhost/megawordslash/GetReviewWords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWordBooks">
+      <soap:operation soapAction="http://localhost/megawordslash/GetWordBooks" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddWordBook">
+      <soap:operation soapAction="http://localhost/megawordslash/AddWordBook" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateWordBook">
+      <soap:operation soapAction="http://localhost/megawordslash/UpdateWordBook" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchWords">
+      <soap:operation soapAction="http://localhost/megawordslash/SearchWords" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="MegaWordServiceSoap12" type="tns:MegaWordServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap12:operation soapAction="http://localhost/megawordslash/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap12:operation soapAction="http://localhost/megawordslash/Login" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Register">
+      <soap12:operation soapAction="http://localhost/megawordslash/Register" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserById">
+      <soap12:operation soapAction="http://localhost/megawordslash/GetUserById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <soap12:operation soapAction="http://localhost/megawordslash/DeleteUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangePassword">
+      <soap12:operation soapAction="http://localhost/megawordslash/ChangePassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeUsername">
+      <soap12:operation soapAction="http://localhost/megawordslash/ChangeUsername" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserScore">
+      <soap12:operation soapAction="http://localhost/megawordslash/GetUserScore" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserScore">
+      <soap12:operation soapAction="http://localhost/megawordslash/UpdateUserScore" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddUserScore">
+      <soap12:operation soapAction="http://localhost/megawordslash/AddUserScore" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserGoals">
+      <soap12:operation soapAction="http://localhost/megawordslash/UpdateUserGoals" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDailyGoal">
+      <soap12:operation soapAction="http://localhost/megawordslash/UpdateDailyGoal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReviewGoal">
+      <soap12:operation soapAction="http://localhost/megawordslash/UpdateReviewGoal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetScoreRanking">
+      <soap12:operation soapAction="http://localhost/megawordslash/GetScoreRanking" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckUsernameExists">
+      <soap12:operation soapAction="http://localhost/megawordslash/CheckUsernameExists" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetPassword">
+      <soap12:operation soapAction="http://localhost/megawordslash/ResetPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserStats">
+      <soap12:operation soapAction="http://localhost/megawordslash/GetUserStats" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWordById">
+      <soap12:operation soapAction="http://localhost/megawordslash/GetWordById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRandomWords">
+      <soap12:operation soapAction="http://localhost/megawordslash/GetRandomWords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateWord">
+      <soap12:operation soapAction="http://localhost/megawordslash/CreateWord" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateWordsBatch">
+      <soap12:operation soapAction="http://localhost/megawordslash/CreateWordsBatch" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateWord">
+      <soap12:operation soapAction="http://localhost/megawordslash/UpdateWord" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteWord">
+      <soap12:operation soapAction="http://localhost/megawordslash/DeleteWord" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessAnswerAsync">
+      <soap12:operation soapAction="http://localhost/megawordslash/ProcessAnswerAsync" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNewWords">
+      <soap12:operation soapAction="http://localhost/megawordslash/GetNewWords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReviewWords">
+      <soap12:operation soapAction="http://localhost/megawordslash/GetReviewWords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWordBooks">
+      <soap12:operation soapAction="http://localhost/megawordslash/GetWordBooks" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddWordBook">
+      <soap12:operation soapAction="http://localhost/megawordslash/AddWordBook" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateWordBook">
+      <soap12:operation soapAction="http://localhost/megawordslash/UpdateWordBook" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchWords">
+      <soap12:operation soapAction="http://localhost/megawordslash/SearchWords" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MegaWordService">
+    <wsdl:port name="MegaWordServiceSoap" binding="tns:MegaWordServiceSoap">
+      <soap:address location="https://localhost:44373/MegaWordService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="MegaWordServiceSoap12" binding="tns:MegaWordServiceSoap12">
+      <soap12:address location="https://localhost:44373/MegaWordService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
