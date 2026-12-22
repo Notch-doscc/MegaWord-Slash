@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-# MegaWord-Slash
-千词斩
-=======
 # 千词斩（MegaWord Slash）
 
 一款基于 C/S 架构的桌面背单词软件，采用 WPF 客户端 + ASP.NET WebService 服务端 + SQL Server 数据库的三层分离设计。客户端提供单词学习、词书订阅、学习计划与积分排行等功能，服务端通过 SOAP 接口统一处理业务逻辑与数据访问。
@@ -116,4 +112,3 @@ https://localhost:44373/MegaWordService.asmx
 
 - 本项目为课程 / 个人实践项目，服务端与数据库均部署在本机，默认 HTTPS 地址与 Windows 身份验证请按实际环境调整。
 - 仓库已通过 `.gitignore` 排除 `bin/`、`obj/`、`packages/`、`.vs/` 等编译产物与本地缓存，仅保留源码、配置和数据库备份。
->>>>>>> 3daa034 (first commit)
